@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lilyverse 🌙</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f6f1eb, #f3e6df);
+      color: #5a4a42;
+      transition: background 0.6s, color 0.6s;
+    }
+
+    body.night {
+      background: linear-gradient(135deg, #1f1b1a, #2b2422);
+      color: #e6d9d2;
+    }
+
+    /* micro animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes softFloat {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0); }
+    }
+
+    header {
+      text-align: center;
+      padding: 110px 20px;
+      animation: fadeUp 1.4s ease;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      color: #8b6f61;
+      margin-bottom: 15px;
+    }
+
+    body.night header h1 {
+      color: #f0cfc2;
+    }
+
+    section {
+      padding: 90px 20px;
+      text-align: center;
+      animation: fadeUp 1.4s ease;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      max-width: 720px;
+      margin: auto;
+      font-size: 18px;
+      line-height: 1.9;
+    }
+
+    .controls {
+      margin-top: 30px;
+    }
+
+    button {
+      margin: 10px;
+      background: #c89b8a;
+      color: white;
+      border: none;
+      padding: 12px 26px;
+      border-radius: 25px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #b18473;
+      box-shadow: 0 8px 18px rgba(200,155,138,0.4);
+    }
+
+    .box {
+      max-width: 600px;
+      margin: 45px auto;
+      background: #fffaf7;
+      padding: 32px;
+      border-radius: 22px;
+      animation: softFloat 4s ease-in-out infinite;
+    }
+
+    body.night .box {
+      background: #2f2826;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      border-radius: 15px;
+      border: none;
+      padding: 15px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+    }
+
+    .reply {
+      margin-top: 25px;
+      font-size: 17px;
+      line-height: 1.7;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    footer {
+      background: #efe5de;
+      padding: 35px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    body.night footer {
+      background: #1c1817;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Lilyverse 🌙</h1>
+  <p>
+    a soft place for quiet hearts, slow thoughts,
+    and moments that need gentleness 🤍
+  </p>
+
+  <div class="controls">
+    <button onclick="toggleNight()">🌙 Night Mode</button>
+    <button onclick="toggleStudy()">📚 Study Mode</button>
+  </div>
+</header>
+
+<section>
+  <h2>About Lilyverse</h2>
+  <p>
+    Lilyverse was created as a gentle corner of the internet
+    for people who feel deeply, think quietly, or simply need
+    a moment of reassurance.  
+    <br><br>
+    You don’t have to explain yourself here.
+    You don’t have to be strong, productive, or “okay.”  
+    <br><br>
+    This space exists to remind you that your feelings are valid,
+    your pace is enough, and you’re not alone—
+    especially on days when it feels like you are 🌙
+  </p>
+</section>
+
+<section>
+  <h2>Comfort Corner 💌</h2>
+
+  <div class="box">
+    <textarea id="userInput" placeholder="You can write here, gently…"></textarea>
+    <button onclick="comfort()">Send</button>
+    <div class="reply" id="reply"></div>
+  </div>
+</section>
+
+<footer>
+  Lilyverse 🌙 • stay softly, leave gently
+</footer>
+
+<script>
+  let studyOnly = false;
+
+  function toggleNight() {
+    document.body.classList.toggle("night");
+  }
+
+  function toggleStudy() {
+    studyOnly = !studyOnly;
+    alert(studyOnly ? "Study mode on 📚" : "Study mode off 💌");
+  }
+
+  function comfort() {
+    const comfortReplies = [
+      "It’s okay to slow down. You’re not behind 🤍",
+      "Your feelings make sense. You’re allowed to feel them 🌷",
+      "You’re doing the best you can with what you have 🌙",
+      "Gentle progress is still progress ✨",
+      "You don’t have to carry everything alone 🤎"
+    ];
+
+    const studyReplies = [
+      "One small focused moment is enough 📚",
+      "You don’t need motivation to begin—just gentleness 🤍",
+      "Ten minutes of effort is already a win 🌷",
+      "Learning slowly is still learning ✨"
+    ];
+
+    const replies = studyOnly ? studyReplies : comfortReplies;
+    const random = replies[Math.floor(Math.random() * replies.length)];
+    const replyBox = document.getElementById("reply");
+    replyBox.innerText = random;
+    replyBox.style.opacity = "1";
+  }
+</script>
+
+</body>
+</html>
